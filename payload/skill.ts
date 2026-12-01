@@ -22,7 +22,12 @@ const database: ISkill.Skill = {
 
 const frontEnd: ISkill.Skill = {
   category: 'Front-End',
-  items: [{ title: 'Vue3' }, { title: 'JavaScript' }, { title: 'jQuery' }, { title: 'JSP' }],
+  items: [{ title: 'Vue 3' }, { title: 'JSP' }],
+};
+
+const monitoringPortfolio: ISkill.Skill = {
+  category: 'Monitoring (포트폴리오)',
+  items: [{ title: 'ELK Stack' }, { title: 'Prometheus' }, { title: 'Grafana' }],
 };
 
 const tools: ISkill.Skill = {
@@ -32,7 +37,7 @@ const tools: ISkill.Skill = {
 
 const skill: ISkill.Payload = {
   disable: false,
-  skills: [backEnd, backEndPortfolio, database, frontEnd, tools],
+  skills: [backEnd, backEndPortfolio, database, frontEnd, monitoringPortfolio, tools],
 };
 
 export default skill;

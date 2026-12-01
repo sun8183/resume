@@ -1,4 +1,7 @@
 import { CSSProperties, PropsWithChildren } from 'react';
+import { Badge } from 'reactstrap';
+
+import { Style } from './Style';
 
 import { HrefTargetBlank } from '.';
 import { IRow } from './IRow';
@@ -91,12 +94,29 @@ function Description({
   description,
   number,
 }: PropsWithChildren<{ description: IRow.Description; number?: number }>) {
-  const { href, postImage, postHref, weight } = description;
+  const { href, postImage, postHref, weight, keywords } = description;
   const content = number ? `${number}. ${description.content}` : description.content;
 
   const imageStyle: CSSProperties = { maxWidth: '100%', height: 'auto' };
 
   const component = (() => {
+    if (keywords) {
+      return (
+        <li style={{ ...getFontWeight(weight), listStyleType: 'none' }}>
+          {content ? <div>{content}</div> : null}
+          {keywords.map((keyword, index) => (
+            <Badge
+              style={Style.skillKeywordBadge}
+              key={index.toString()}
+              color="secondary"
+              className="mr-1"
+            >
+              {keyword}
+            </Badge>
+          ))}
+        </li>
+      );
+    }
     if (href && postImage) {
       return (
         <li style={getFontWeight(weight)}>

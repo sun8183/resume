@@ -63,6 +63,13 @@ export declare namespace IRow {
     postHref?: string;
 
     /**
+     * ### 키워드 뱃지 목록
+     *
+     * @description `undefined` 가 아닐 경우 Skill Keywords 와 같은 뱃지 스타일로 나열한다.
+     */
+    keywords?: string[];
+
+    /**
      * ### Depth 가 하나 더 들어가는 Description
      *
      * @description 여러 계층을 가지는 `<ul>` 태그 구현을 위해 Recursion 형태로 구현됨
